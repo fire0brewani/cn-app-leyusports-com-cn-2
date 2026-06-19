@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乐鱼体育 · 运动与数据交汇</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', '宋体', serif;
+            background: #f7f4ed;
+            color: #2e2b26;
+            line-height: 1.8;
+            padding: 0 20px;
+        }
+
+        .page-wrap {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 50px 30px 60px;
+        }
+
+        /* 首页横幅 — 杂志式跨栏 */
+        .hero {
+            background: #e8e1d5;
+            padding: 48px 30px 38px;
+            margin-bottom: 50px;
+            border-left: 8px solid #3d5a3c;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.03);
+            position: relative;
+        }
+
+        .hero:after {
+            content: "✦ 专题";
+            position: absolute;
+            top: 18px;
+            right: 28px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #7f6e5c;
+            background: #f7f4ed;
+            padding: 2px 14px;
+            border-radius: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #2c3e2b;
+            margin-bottom: 10px;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #5f5547;
+            border-top: 1px solid #c9bfae;
+            padding-top: 14px;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* 背景说明 — 带引用装饰 */
+        .context-block {
+            background: #ffffffd9;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.5rem;
+            border-radius: 0 20px 20px 0;
+            border-left: 4px solid #7d9b76;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .context-block p {
+            margin: 1em 0;
+            text-indent: 2em;
+        }
+
+        .context-block .pull-quote {
+            font-size: 1.05rem;
+            font-style: normal;
+            background: #ede8de;
+            padding: 0.8rem 1.6rem;
+            margin: 1.6rem 0 1.2rem;
+            border-radius: 30px 8px 30px 8px;
+            text-indent: 0;
+            color: #3d4e38;
+            font-weight: 400;
+            border: 1px solid #d6cdbc;
+        }
+
+        .context-block .pull-quote::before {
+            content: "“";
+            font-size: 2rem;
+            color: #5f7557;
+            margin-right: 6px;
+            line-height: 1;
+        }
+
+        .context-block .pull-quote::after {
+            content: "”";
+            font-size: 2rem;
+            color: #5f7557;
+            margin-left: 6px;
+            line-height: 1;
+        }
+
+        /* 三段自然介绍 — 杂志卡片风格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 28px;
+            margin: 3rem 0 2.5rem;
+        }
+
+        .card-item {
+            background: #ffffff;
+            padding: 1.8rem 1.5rem 2rem;
+            border-radius: 4px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+            transition: all 0.15s ease;
+            border-bottom: 2px solid #dad1c0;
+        }
+
+        .card-item:hover {
+            background: #fcf9f5;
+            border-bottom-color: #6f8868;
+        }
+
+        .card-item .num {
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            color: #8f7f6b;
+            display: inline-block;
+            border: 1px solid #ccc2b0;
+            padding: 0 12px;
+            border-radius: 40px;
+            margin-bottom: 12px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .card-item h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #2b402a;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .card-item p {
+            font-size: 0.96rem;
+            color: #3a3630;
+        }
+
+        .card-item p + p {
+            margin-top: 12px;
+        }
+
+        /* 页尾提示 — 带信息框 */
+        .footer-note {
+            margin-top: 3rem;
+            padding: 2rem 2.5rem;
+            background: #dfd9cd;
+            border-radius: 60px 8px 60px 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-note .text {
+            flex: 1 1 60%;
+            color: #2d3b29;
+            font-size: 1rem;
+        }
+
+        .footer-note .text a {
+            color: #2c4d2b;
+            text-decoration: underline wavy #9ab391 1.5px;
+            text-underline-offset: 5px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .footer-note .text a:hover {
+            color: #1a3019;
+            text-decoration-color: #5f7f57;
+        }
+
+        .footer-note .badge {
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: #6e5f4b;
+            background: #f1ece2;
+            padding: 6px 18px;
+            border-radius: 40px;
+            border: 1px solid #bcae98;
+            white-space: nowrap;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 768px) {
+            .page-wrap {
+                padding: 30px 16px 40px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .footer-note {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+                border-radius: 30px 8px 30px 8px;
+                padding: 1.8rem;
+            }
+
+            .footer-note .badge {
+                align-self: flex-end;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero .sub {
+                font-size: 0.95rem;
+            }
+            .context-block {
+                padding: 1.4rem;
+            }
+            .card-item {
+                padding: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+
+    <!-- 首页横幅 -->
+    <header class="hero">
+        <h1>乐鱼体育</h1>
+        <div class="sub">运动场上的数据叙事 · 从赛场到屏幕的洞察</div>
+    </header>
+
+    <!-- 背景说明：从体育信息流到聚合平台 -->
+    <div class="context-block">
+        <p>在体育产业数字化转型的浪潮中，赛事数据、训练统计与用户行为共同构成了一条流动的信息链。乐鱼体育正是在这个背景下，尝试将竞技体育的丰富维度转化为可阅读、可交互的内容形态。不同于传统体育媒体以赛事集锦为核心的单一模式，它更关注数据背后隐藏的节奏与趋势——每一次传球成功率、每一个跑动热点、甚至是选手在高压下的决策路径。</p>
+
+        <div class="pull-quote">体育不只是胜负的终点，更是无数微观时刻的集合。平台所做的，是将这些时刻可视化。</div>
+
+        <p>从欧洲五大联赛到国内职业赛事，实时数据流经过解析、归类与视觉重构，最终呈现在用户面前的不再只是一串比分，而是一张张可解读的运动图谱。这种思路让「看比赛」逐渐转向「读比赛」，也为训练分析和爱好者社区提供了新的对话基础。</p>
+    </div>
+
+    <!-- 三段自然介绍：特点 / 场景 / 信息视角 -->
+    <div class="card-grid">
+        <div class="card-item">
+            <span class="num">01</span>
+            <h3>数据颗粒度与叙事</h3>
+            <p>乐鱼体育对每一场比赛进行多维拆解：控球时段、进攻区域、防守落位……这些维度并非孤立存在，而是通过时间轴串联成连贯的叙事段落。用户可以选择关注某位球员的跑动热区，也可以对比两支球队在特定时段内的压迫强度。</p>
+            <p>这种颗粒度的呈现方式，让原本抽象的战术概念变得直观，也适合从入门到资深的不同受众。</p>
+        </div>
+
+        <div class="card-item">
+            <span class="num">02</span>
+            <h3>多终端场景融合</h3>
+            <p>无论是赛前浏览对阵数据，还是赛后回顾关键节点，乐鱼体育提供的界面都围绕“轻量化阅读”设计。在移动端，卡片式信息流优先展示核心指标；在桌面端，则可展开更复杂的对比面板与可视化表格。</p>
+            <p>场景的切换不会打断信息连续性——这是平台在体验上着力打磨的一点。</p>
+        </div>
+
+        <div class="card-item">
+            <span class="num">03</span>
+            <h3>开放的信息生态</h3>
+            <p>除了赛事本身，乐鱼体育还将视野延伸至运动科学、青训数据以及历史档案。这些内容并非简单堆砌，而是以专题形式组织，用户可以通过标签系统快速定位感兴趣的主题。</p>
+            <p>平台鼓励用户基于公开数据进行二次讨论，形成从数据到知识，再到见解的循环。体育迷、分析师、教练员都可以在其中找到自己感兴趣的切片。</p>
+        </div>
+    </div>
+
+    <!-- 页尾访问提示 — 自然嵌入句子 且 a标签文本严格等于「乐鱼体育」 -->
+    <div class="footer-note">
+        <div class="text">
+            如果你对体育数据背后的逻辑产生了兴趣，不妨直接访问 
+            <a href="https://cn-app-leyusports.com.cn">乐鱼体育</a>，
+            在那里可以浏览更多覆盖国内外赛事的结构化内容与专题分析。
+        </div>
+        <span class="badge">运动 · 数据 · 叙述</span>
+    </div>
+
+</div>
+</body>
+</html>

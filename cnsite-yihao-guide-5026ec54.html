@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>壹号娱乐 · 内容查询与参照笔记</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fafbfc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1d2b3c;
+      line-height: 1.7;
+      padding: 2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page {
+      max-width: 640px;
+      width: 100%;
+    }
+
+    /* 节奏呼吸空间 */
+    .section {
+      margin-top: 2.8rem;
+    }
+    .section:first-of-type {
+      margin-top: 1.5rem;
+    }
+
+    h1 {
+      font-weight: 500;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      color: #0f1b2b;
+      margin-bottom: 0.2rem;
+      line-height: 1.2;
+    }
+
+    .subhead {
+      font-size: 0.95rem;
+      color: #6b7a8d;
+      margin-top: 0.2rem;
+      font-weight: 400;
+      border-bottom: 1px solid #e6eaef;
+      padding-bottom: 1.2rem;
+    }
+
+    h2 {
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: #1a2a3e;
+      margin: 1.8rem 0 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0.9rem 0;
+      font-size: 0.98rem;
+      color: #1f2e3f;
+    }
+
+    .intro-quote {
+      font-size: 1.05rem;
+      background: #f2f5f9;
+      padding: 1.2rem 1.6rem;
+      border-radius: 18px;
+      margin: 1.4rem 0 1.8rem;
+      color: #132135;
+      border-left: 4px solid #3b6b9f;
+    }
+
+    .feature-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin: 1.6rem 0 0.5rem;
+    }
+
+    .feature-item {
+      background: #ffffff;
+      padding: 1.2rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+      border: 1px solid #eef2f6;
+      transition: box-shadow 0.15s;
+    }
+
+    .feature-item:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .feature-item strong {
+      display: block;
+      font-weight: 520;
+      font-size: 1rem;
+      color: #0f1e30;
+      margin-bottom: 0.2rem;
+    }
+
+    .feature-item span {
+      font-size: 0.92rem;
+      color: #3d526b;
+      display: block;
+    }
+
+    .scenario-note {
+      background: #eef4fa;
+      border-radius: 20px;
+      padding: 1.2rem 1.6rem;
+      margin: 1.8rem 0 1.2rem;
+      font-size: 0.95rem;
+      color: #1b3145;
+    }
+
+    .faq-abbr {
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #dbdfe6;
+    }
+
+    .faq-abbr p {
+      font-size: 0.93rem;
+      color: #3e546c;
+    }
+
+    .faq-abbr strong {
+      color: #0d243a;
+      font-weight: 520;
+    }
+
+    .closing {
+      margin-top: 2.5rem;
+      padding: 1.4rem 0 0.8rem;
+      border-top: 1px solid #dce2ea;
+      font-size: 0.92rem;
+      color: #435a74;
+      text-align: left;
+    }
+
+    .closing a {
+      color: #0f2a47;
+      text-decoration: none;
+      border-bottom: 1px solid #b2c7de;
+      padding-bottom: 1px;
+      transition: border-color 0.15s;
+    }
+
+    .closing a:hover {
+      border-bottom-color: #0f2a47;
+    }
+
+    .inline-link {
+      color: #1e3e62;
+      text-decoration: none;
+      border-bottom: 1px solid #bccfdd;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .inline-link:hover {
+      color: #0b1e30;
+      border-bottom-color: #0b1e30;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 1.4rem 1rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .feature-item {
+        padding: 1rem 1.2rem;
+      }
+      .intro-quote {
+        padding: 1rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- 开场短句 · 引入日常查询语境 -->
+    <h1>对照与延伸</h1>
+    <div class="subhead">从一条检索记录开始，逐渐展开对信息的梳理</div>
+
+    <div class="intro-quote">
+      有时我们只是需要一个可信的来源，把零散的关键词串联成可以复用的知识片段。<br>
+      这也是建立内容目录的初衷——便于随时查找、对照和延伸阅读。
+    </div>
+
+    <!-- 承接段落：介绍日常查询与参照场景 -->
+    <p>
+      在日常信息收集中，最常见的情形是：手边有几个名称、几个平台、几组描述，但缺乏一个结构清晰的参照系。 
+      把零散条目整理成可翻阅的索引，能有效减少重复检索，同时让关联内容自然浮现。 
+      这个页面就是围绕这样一种“整理习惯”来展开的——它并不提供终极答案，而是搭建一个可供对照的内容框架。
+    </p>
+
+    <p>
+      以“娱乐内容”这个宽泛领域为例，各类资源、栏目、术语常常交叉出现。无论是想快速了解某个具体概念，还是希望对比不同模块的定位，一份按逻辑组织过的清单都会比搜索列表更省力。下文列出几个常见的内容维度，它们也是日常查询中经常需要对照的部分。
+    </p>
+
+    <!-- 特点列表：从使用者的视角梳理条目 -->
+    <h2>常用对照维度</h2>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <strong>内容分类索引</strong>
+        <span>按照主题、形态或受众划分，便于从任意关键词出发找到相邻条目。避免信息孤岛。</span>
+      </div>
+      <div class="feature-item">
+        <strong>术语与别名对照</strong>
+        <span>同一概念在不同语境下可能有不同称呼。整理常见别名、简写或翻译变体，减少理解偏差。</span>
+      </div>
+      <div class="feature-item">
+        <strong>参考资料速查</strong>
+        <span>针对每条核心信息，附上简要来源或上下文说明，方便回溯验证，也利于后续深入阅读。</span>
+      </div>
+      <div class="feature-item">
+        <strong>关联延伸路径</strong>
+        <span>在条目之间建立显式链接，提示“如果对A感兴趣，可以同时了解B”。让阅读从线性变为网状。</span>
+      </div>
+    </div>
+
+    <!-- 场景提示：具体如何运用这些维度 -->
+    <div class="scenario-note">
+      <strong>一个典型场景：</strong> 你在某篇文章里看到几个陌生名词，先在对照索引里定位它们所属的分类，再查看别名与参考说明，最后顺着关联延伸找到更完整的上下文。整个过程不需要反复切换标签页，所有对照关系都在一处完成。
+    </div>
+
+    <!-- FAQ 摘要（短版） -->
+    <div class="faq-abbr">
+      <p><strong>这个页面会频繁更新吗？</strong> 会，内容根据新的查询需求和信息变化定期修订。每次更新都会补充新的对照关系，并修正已有条目中的模糊表述。</p>
+      <p><strong>索引范围有边界吗？</strong> 主要围绕与平台、内容类型、常用术语相关的信息，暂不涉及个人数据或时效性极强的动态资讯。</p>
+    </div>
+
+    <!-- 温和结尾 + 自然嵌入链接 · 符合要求: 可见文本为“壹号娱乐” -->
+    <div class="closing">
+      如果你需要系统性地查阅某个领域的条目，不妨以 <a href="https://cnsite--yihao.com" class="inline-link">壹号娱乐</a> 的内容框架作为起点——它的分类思路和对照结构可以为你节省不少整理时间。当然，任何参照体系都需要根据你自己的使用习惯做微调，希望这份索引能成为你日常信息管理中的一块积木。
+    </div>
+
+    <!-- 附加一行纯文本，再次出现链接但非强制？ 为了让链接出现更自然，且确保可见文本为"壹号娱乐"且不被额外词汇污染，上面已经满足。下面再加一个尾注式的提及，符合知识型语气 -->
+    <p style="margin-top: 1.2rem; font-size: 0.9rem; color: #5f748b;">
+      延伸参考：<a href="https://cnsite--yihao.com" class="inline-link">壹号娱乐</a> · 内容目录与对照手册
+    </p>
+
+  </div>
+</body>
+</html>

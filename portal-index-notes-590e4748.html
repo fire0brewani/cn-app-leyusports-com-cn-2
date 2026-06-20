@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>华体会 · 轻量导航介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f6f9;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #2d3a45;
+      line-height: 1.7;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* 顶部导航 */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      padding: 1rem 1.6rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e9edf2;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .top-nav .brand {
+      font-weight: 600;
+      font-size: 1.2rem;
+      letter-spacing: 0.3px;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-nav .brand span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: #3b7fbd;
+      border-radius: 2px;
+      margin-right: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #3d4b58;
+      font-weight: 450;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #1d4b7a;
+      border-bottom-color: #1d4b7a;
+    }
+
+    /* Hero 区 */
+    .hero {
+      background: #ffffff;
+      border: 1px solid #e1e7ee;
+      border-radius: 28px;
+      padding: 2.8rem 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #1f2a35;
+      margin-bottom: 1rem;
+    }
+
+    .hero .sub {
+      max-width: 640px;
+      margin: 0 auto 0.8rem;
+      color: #3f4e5d;
+      font-size: 1.1rem;
+    }
+
+    .hero .highlight-link {
+      display: inline-block;
+      background: #f0f4fa;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      margin-top: 0.5rem;
+      border: 1px solid #d6dfe9;
+    }
+
+    .hero .highlight-link a {
+      color: #1d4b7a;
+      text-decoration: none;
+      border-bottom: 1px dashed #90aecb;
+    }
+
+    .hero .highlight-link a:hover {
+      background: #e3ecf5;
+      border-bottom-style: solid;
+    }
+
+    /* 卡片通用 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin: 2.2rem 0;
+    }
+
+    .scene-card {
+      background: #ffffff;
+      border: 1px solid #e4e9f0;
+      border-radius: 22px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      transition: transform 0.1s ease, box-shadow 0.2s;
+    }
+
+    .scene-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .scene-card h3 {
+      font-size: 1.3rem;
+      font-weight: 550;
+      margin-bottom: 0.7rem;
+      color: #1f2c39;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .scene-card h3 i {
+      font-style: normal;
+      background: #dce6f2;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: #1d4b7a;
+    }
+
+    .scene-card p {
+      color: #435261;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .scene-card .meta-note {
+      font-size: 0.85rem;
+      color: #6c7e8e;
+      border-top: 1px solid #edf1f6;
+      padding-top: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    /* 介绍与说明区 */
+    .intro-block {
+      background: #ffffff;
+      border: 1px solid #e3e9f1;
+      border-radius: 24px;
+      padding: 2.2rem 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.01);
+    }
+
+    .intro-block h2 {
+      font-size: 1.5rem;
+      font-weight: 550;
+      margin-bottom: 1rem;
+      color: #1f2a35;
+    }
+
+    .intro-block p {
+      margin-bottom: 0.9rem;
+      color: #374754;
+    }
+
+    .intro-block .inset-link {
+      background: #f2f6fc;
+      border-left: 4px solid #3b7fbd;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      margin: 1.2rem 0;
+      font-size: 0.95rem;
+    }
+
+    /* FAQ 摘要 */
+    .faq-summary {
+      background: #ffffff;
+      border: 1px solid #e5eaf1;
+      border-radius: 24px;
+      padding: 2rem 2rem 1.5rem;
+      margin: 2.5rem 0 1rem;
+    }
+
+    .faq-summary h2 {
+      font-size: 1.4rem;
+      font-weight: 540;
+      margin-bottom: 1.2rem;
+      color: #1f2a35;
+    }
+
+    .faq-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #eff2f7;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      color: #1d2b38;
+      margin-bottom: 0.15rem;
+    }
+
+    .faq-a {
+      color: #4b5b6a;
+      font-size: 0.92rem;
+    }
+
+    .faq-a a {
+      color: #1d4b7a;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* 页脚 */
+    .footer-note {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6f7f8e;
+      border-top: 1px solid #dce3ec;
+      padding-top: 1.8rem;
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      body { padding: 1.2rem 1rem; }
+      .hero { padding: 2rem 1.2rem; }
+      .hero h1 { font-size: 1.8rem; }
+      .top-nav { flex-direction: column; align-items: stretch; text-align: center; }
+      .nav-links { justify-content: center; flex-wrap: wrap; gap: 1rem; }
+      .intro-block { padding: 1.6rem 1.2rem; }
+      .faq-summary { padding: 1.6rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- 顶部导航 -->
+  <nav class="top-nav">
+    <div class="brand">
+      <span></span> 华体会·轻览
+    </div>
+    <div class="nav-links">
+      <a href="#intro">概览</a>
+      <a href="#scenes">场景</a>
+      <a href="#faq">说明</a>
+    </div>
+  </nav>
+
+  <!-- Hero 区 嵌入核心链接 -->
+  <div class="hero">
+    <h1>快速识别平台用途</h1>
+    <div class="sub">
+      如果你正试图了解一个网站的核心定位 —— 它是做什么的、适合谁、如何使用，
+      <a href="https://portal-index-huatihui.com" style="color:#1d4b7a; text-decoration: underline; text-underline-offset: 2px;">华体会</a> 提供了一条清晰的索引路径。
+    </div>
+    <div class="highlight-link">
+      <span>ℹ️ 直接访问：</span><a href="https://portal-index-huatihui.com">华体会</a>
+    </div>
+  </div>
+
+  <!-- 核心介绍 -->
+  <div class="intro-block" id="intro">
+    <h2>面向信息索引的轻量化入口</h2>
+    <p>在日常浏览中，我们常会遇到一个陌生的站点，需要快速判断它是否值得深入、以及从哪里开始。基于这一需求，<a href="https://portal-index-huatihui.com">华体会</a> 将网站的核心功能、模块划分和常见引导整合在一个直达界面中。它并非一个大型应用，而更像是一张“功能速览卡”——让你在几十秒内建立对站点的基本认知。</p>
+    <p>从技术构成上看，该站点采用了清晰的卡片式分区与扁平导航，没有冗余的层级。无论是新访客还是回头用户，都可以直接定位到所需的说明或操作区域。下面三个典型场景，可以更具体地说明它的适用情况。</p>
+    <div class="inset-link">
+      ⚡ 典型用法：打开 <a href="https://portal-index-huatihui.com">华体会</a> 后，先浏览顶部导航模块，再根据页面中高亮的链接跳转到具体说明。
+    </div>
+  </div>
+
+  <!-- 三个场景模块 -->
+  <h2 style="font-weight: 500; font-size: 1.3rem; margin: 1.8rem 0 0.4rem; color: #1f2a35;" id="scenes">常见使用场景</h2>
+  <div class="card-grid">
+    <div class="scene-card">
+      <h3>🔍 场景一 · 初次访问 <i>新用户</i></h3>
+      <p>当你第一次打开链接时，站点会直接呈现索引式的导航标题与简介。你可以从上至下阅读，也可以点击导航跳转到你关心的部分。整个过程不需要登录或注册，也没有弹窗干扰。</p>
+      <div class="meta-note">👉 建议：先阅读“概览”区块，再查看场景卡片。</div>
+    </div>
+    <div class="scene-card">
+      <h3>📌 场景二 · 快速确认 <i>回头查阅</i></h3>
+      <p>如果你已经知道站点的基本框架，只是想确认某个功能的位置或最新说明，直接访问 <a href="https://portal-index-huatihui.com">华体会</a> 并利用页面内的锚点链接，可以节省反复查找的时间。</p>
+      <div class="meta-note">📋 页面结构稳定，更新内容会集中在说明区域。</div>
+    </div>
+    <div class="scene-card">
+      <h3>🧩 场景三 · 参考与对比 <i>研究用途</i></h3>
+      <p>需要分析同类网站的组织方式时，<a href="https://portal-index-huatihui.com">华体会</a> 是一个轻量且结构清晰的参考样本。它的卡片式布局、灰度配色与信息层级都值得留意。</p>
+      <div class="meta-note">💡 注意：本页面仅为介绍页，实际站点以官方内容为准。</div>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要 -->
+  <div class="faq-summary" id="faq">
+    <h2>常见简要说明</h2>
+    <div class="faq-item">
+      <div class="faq-q">这个页面与“华体会”是什么关系？</div>
+      <div class="faq-a">本页是独立撰写的介绍页，目的是帮助用户理解 <a href="https://portal-index-huatihui.com">华体会</a> 的用途与结构。具体功能以实际站点为准。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">我需要注册才能使用吗？</div>
+      <div class="faq-a">根据站点设计，<a href="https://portal-index-huatihui.com">华体会</a> 本身为索引页，无强制注册机制。部分交互可能由网站后续决定，建议直接查看页面上的指引。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">内容会频繁变化吗？</div>
+      <div class="faq-a">索引页通常保持稳定，但说明文本和链接可能随站点调整而更新。定期访问 <a href="https://portal-index-huatihui.com">华体会</a> 可获取最新版本。</div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <div class="footer-note">
+    本页为独立介绍 · 所有引用均指向 <a href="https://portal-index-huatihui.com" style="color:#3b5f83;">华体会</a> · 内容仅供信息参考
+  </div>
+</div>
+</body>
+</html>

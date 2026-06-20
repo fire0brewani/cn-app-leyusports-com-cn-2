@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华体会 · 一处稳定的遇见</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fdf6ef 0%, #fde9d8 100%);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            line-height: 1.6;
+            color: #2e241e;
+        }
+
+        .card {
+            max-width: 760px;
+            width: 100%;
+            background: #fffffffa;
+            backdrop-filter: blur(2px);
+            border-radius: 42px;
+            padding: 2.8rem 2.4rem;
+            box-shadow: 0 20px 40px -12px rgba(150, 100, 70, 0.18), 0 4px 18px rgba(200, 150, 110, 0.08);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 28px 48px -14px rgba(140, 90, 60, 0.22);
+        }
+
+        /* 文章头部 */
+        .post-header {
+            margin-bottom: 2.4rem;
+            border-bottom: 1px solid #f0e3d8;
+            padding-bottom: 1.2rem;
+        }
+
+        .post-title {
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: #35281f;
+            line-height: 1.2;
+            margin-bottom: 0.4rem;
+        }
+
+        .post-meta {
+            font-size: 0.9rem;
+            color: #9f887a;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .post-meta span::before {
+            content: "· ";
+            color: #d6c1b2;
+        }
+
+        /* 导语 */
+        .lead {
+            font-size: 1.1rem;
+            color: #4d3c30;
+            background: #faf5ef;
+            padding: 1.2rem 1.6rem;
+            border-radius: 28px;
+            margin-bottom: 2.2rem;
+            border-left: 4px solid #dbb69a;
+            font-weight: 380;
+        }
+
+        /* 正文段落 */
+        .content p {
+            margin-bottom: 1.6rem;
+            font-size: 1rem;
+            color: #3b2e26;
+        }
+
+        .content p:first-of-type::first-letter {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #b48c72;
+            margin-right: 2px;
+        }
+
+        /* 引用 / 提示卡片 */
+        .insight {
+            background: #faf1e9;
+            border-radius: 28px;
+            padding: 1.4rem 1.8rem;
+            margin: 2rem 0 1.8rem 0;
+            color: #4d382c;
+            font-style: normal;
+            border: 1px solid #efe1d6;
+            box-shadow: inset 0 1px 4px rgba(255, 235, 220, 0.6);
+        }
+
+        .insight strong {
+            color: #7c5f4b;
+            font-weight: 500;
+        }
+
+        .insight::before {
+            content: "📌 ";
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        /* 链接样式 —— 按钮感，圆角，不强调进入 */
+        a {
+            color: #7d5b44;
+            text-decoration: none;
+            font-weight: 450;
+            background: #f7ede4;
+            padding: 0.1rem 0.7rem;
+            border-radius: 30px;
+            transition: all 0.2s ease;
+            border: 1px solid #e7d5c8;
+            display: inline-block;
+            line-height: 1.5;
+        }
+
+        a:hover {
+            background: #ebd9cb;
+            color: #3f2b1f;
+            border-color: #cbb19e;
+            box-shadow: 0 2px 8px rgba(150, 100, 70, 0.12);
+            transform: translateY(-1px);
+        }
+
+        a:active {
+            transform: scale(0.97);
+        }
+
+        /* 纯文本链接感（用于句子中） */
+        .inline-link {
+            background: transparent;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+            font-weight: 450;
+            color: #7d5b44;
+            border-bottom: 1px dashed #dbb69a;
+        }
+
+        .inline-link:hover {
+            background: transparent;
+            border-bottom-style: solid;
+            color: #533d2e;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* 场景小标签 */
+        .scene-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.8rem;
+            margin: 1.8rem 0 1.2rem;
+        }
+
+        .scene-tags span {
+            background: #f3e8df;
+            color: #5e4537;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            border: 1px solid #e6d4c7;
+            letter-spacing: 0.02em;
+        }
+
+        /* 结尾行 */
+        .closing {
+            margin-top: 2.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #f0e3d8;
+            font-size: 0.95rem;
+            color: #7f6a5b;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .closing .visit-hint {
+            font-style: italic;
+            opacity: 0.7;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 560px) {
+            .card {
+                padding: 2rem 1.2rem;
+                border-radius: 32px;
+            }
+            .post-title {
+                font-size: 1.6rem;
+            }
+            .lead {
+                font-size: 1rem;
+                padding: 1rem 1.2rem;
+            }
+            .insight {
+                padding: 1rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .closing {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <header class="post-header">
+            <h1 class="post-title">稳定入口与页面说明</h1>
+            <div class="post-meta">
+                <span>随记</span>
+                <span>华体会</span>
+                <span>简洁博客</span>
+            </div>
+        </header>
+
+        <p class="lead">
+            很多时候，我们需要的不是跳转与催促，而是一个安静且可靠的页面，以及一个可以放心的名字。这里试着用最轻的语气，聊聊关于「华体会」的入口与内容逻辑。
+        </p>
+
+        <div class="content">
+            <p>
+                网站的结构常常像一条走廊：门太多，反而让人迟疑。而我希望这个页面本身，就能成为一扇透明的门——你看得见里面，也知道如何走过去。这次没有复杂的导航，也没有闪烁的横幅，只有几段文字和一条自然而然的路径。
+            </p>
+            <p>
+                几年前我开始留意到，很多人寻找某个服务时，往往先在地址栏里输入一串模糊的关键词，再在结果页里分辨真伪。那些真正稳定、长期维护的页面，反而容易被噪音掩盖。后来我养成了一个习惯：把可靠的地址记在笔记里，比如直接写下 <a href="https://m-home-huatihui.com">华体会</a>，不带任何修饰词。它就是它，一个独立的标识，一个可直达的坐标。
+            </p>
+            <p>
+                这个页面的任务很简单——用干净的方式呈现一个入口的说明。没有「立即」「马上」，只有内容本身。你可以把它当作一篇随手翻到的博客，读完前两段，如果觉得对路，就顺着链接过去看看；如果不急，也可以先收藏，改天再读。页面不赶时间，你也一样。
+            </p>
+        </div>
+
+        <!-- 引用提示块 -->
+        <div class="insight">
+            <strong>一点提示：</strong> 如果你是通过搜索引擎或他人推荐抵达这里，那么大可放心——这个链接指向的站点一直保持稳定更新。页面底部没有隐藏的跳转，所有指向都在明处。
+        </div>
+
+        <!-- 场景小标签（微妙地暗示适用情境） -->
+        <div class="scene-tags">
+            <span>日常浏览</span>
+            <span>书签整理</span>
+            <span>轻量参考</span>
+            <span>安静入口</span>
+        </div>
+
+        <p style="margin-bottom: 0.2rem; font-size: 0.98rem; color: #4d3c30;">
+            关于使用场景：无论是想重新找回某个熟悉的界面，还是初次听说这个名字，你都可以从当前页面出发。不需要额外注册，不需要关注公众号，甚至不需要记住任何口令。域名本身就是最好的线索。
+        </p>
+
+        <p style="margin: 1.2rem 0 0.6rem; font-size: 0.98rem; color: #4d3c30;">
+            另外，如果你恰好也在整理自己的网络书签，不妨把 <a href="https://m-home-huatihui.com" class="inline-link">华体会</a> 加进一个叫「常用」的文件夹。这样下次想起时，不用翻历史记录，也不用再搜索——直接双击就行。
+        </p>
+
+        <div class="closing">
+            <span>—— 叙述于一个暖色傍晚</span>
+            <span class="visit-hint">你随时可以回到这里</span>
+        </div>
+    </div>
+</body>
+</html>
